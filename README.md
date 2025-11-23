@@ -1,18 +1,2 @@
-# ansible
-
-sudo apt update
-sudo apt install -y wget apt-transport-https software-properties-common
-
-sudo apt install -y wget apt - transport - https software - properties -
-common
-
-wget -q -O - http :// www . webmin . com / jcameron - key . asc | sudo apt - key
-add -
-sudo add - apt - repository " deb http :// download . webmin . com / download /
-repository sarge contrib " 
-
-sudo apt update
-sudo apt install -y webmin
-
-
-
+wget -qO- https://www.webmin.com/jcameron-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/webmin-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/webmin-archive-keyring.gpg] http://download.webmin.com/download/repository sarge contrib" | sudo tee /etc/apt/sources.list.d/webmin.list
